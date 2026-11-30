@@ -9,3 +9,4 @@
 - [ ] Add profile-page photo upload, crop controls, and account-specific avatar saving
 - [ ] Set the newly uploaded portrait as James Hunsberger's demo profile photo
 - [x] Add Lacie May demo profile with sample transaction history dated January–March 2026
+- [x] Add Jason Santos demo profile in CAD with the uploaded portrait

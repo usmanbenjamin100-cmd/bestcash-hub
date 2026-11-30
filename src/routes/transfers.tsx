@@ -186,5 +186,9 @@ function TransfersPage() {
 
 function profileCurrencyLabel() {
   if (typeof window === "undefined") return "USD";
-  return window.localStorage.getItem("bestcash-account") === "keanureeves22333" ? "CAD" : "USD";
+  return ["keanureeves22333", "jasonsantos"].includes(
+    window.localStorage.getItem("bestcash-account") ?? "",
+  )
+    ? "CAD"
+    : "USD";
 }

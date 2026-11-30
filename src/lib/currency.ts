@@ -1,7 +1,9 @@
 function activeMoneyFormat() {
   const isCanadianAccount =
     typeof window !== "undefined" &&
-    window.localStorage.getItem("bestcash-account") === "keanureeves22333";
+    ["keanureeves22333", "jasonsantos"].includes(
+      window.localStorage.getItem("bestcash-account") ?? "",
+    );
 
   return isCanadianAccount
     ? { locale: "en-CA", currency: "CAD" }

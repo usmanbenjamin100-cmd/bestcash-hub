@@ -1,6 +1,7 @@
 import diegoAvatar from "@/assets/diego-murray.jpg.asset.json";
 import erolaAvatar from "@/assets/erola-grisham.jpg.asset.json";
 import jamesAvatar from "@/assets/james-hunsberger.jpg.asset.json";
+import jasonAvatar from "@/assets/jason-santos.jpg.asset.json";
 
 export type TxCategory =
   "transfer" | "shopping" | "food" | "bills" | "salary" | "crypto" | "travel";
@@ -1133,6 +1134,62 @@ export const accountRecords: AccountRecord[] = [
         id: "lacie-n1",
         title: "Account ready",
         body: "Your BestCash account is ready to use.",
+        time: "Just now",
+        unread: true,
+      },
+    ],
+  },
+  {
+    credentials: {
+      username: "jasonsantos",
+      password: "Jason1970",
+      transactionPin: "1970",
+    },
+    profile: {
+      fullName: "Jason Santos",
+      surname: "Santos",
+      username: "jasonsantos",
+      email: "jasonsantoscarloz@gmail.com",
+      country: "Canada",
+      currency: "CAD — Canadian Dollar",
+      language: "English",
+      memberSince: "2026",
+      tier: "Signature",
+      dateOfBirth: "December 20, 1970",
+      avatar: jasonAvatar.url,
+    },
+    accounts: [
+      {
+        id: "jason-checking",
+        name: "Everyday Checking",
+        type: "Checking",
+        number: "0000 1970",
+        balance: 20000000,
+      },
+    ],
+    initialTransactions: [],
+    cards: [
+      {
+        id: "jason-card",
+        label: "BestCash Classic",
+        holder: "JASON SANTOS",
+        number: "0000 0000 0000 1970",
+        expiry: "12/30",
+        network: "BestCash Pay",
+        frozen: false,
+        limit: 10000,
+        spent: 0,
+        physical: false,
+      },
+    ],
+    cryptoHoldings: [],
+    savingsGoals: [],
+    spendingByCategory: [],
+    notifications: [
+      {
+        id: "jason-n1",
+        title: "Account ready",
+        body: "Your BestCash demo account is ready to use.",
         time: "Just now",
         unread: true,
       },
