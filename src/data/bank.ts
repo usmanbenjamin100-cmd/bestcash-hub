@@ -13,7 +13,7 @@ export interface Transaction {
   amount: number; // negative = outflow
   date: string;
   category: TxCategory;
-  status: "completed" | "pending";
+  status: "completed" | "pending" | "failed";
 }
 
 export interface Account {
@@ -1167,7 +1167,35 @@ export const accountRecords: AccountRecord[] = [
         balance: 20000000,
       },
     ],
-    initialTransactions: [],
+    initialTransactions: [
+      {
+        id: "jason-t1",
+        title: "Failed bill payment — City Utilities",
+        counterparty: "City Utilities",
+        amount: -186.42,
+        date: "2026-11-18T14:30:00Z",
+        category: "bills",
+        status: "failed",
+      },
+      {
+        id: "jason-t2",
+        title: "Failed transfer to Alex Morgan",
+        counterparty: "Alex Morgan",
+        amount: -2500,
+        date: "2026-10-29T11:15:00Z",
+        category: "transfer",
+        status: "failed",
+      },
+      {
+        id: "jason-t3",
+        title: "Failed purchase — Lakeside Outfitters",
+        counterparty: "Lakeside Outfitters",
+        amount: -349.95,
+        date: "2026-09-11T09:05:00Z",
+        category: "shopping",
+        status: "failed",
+      },
+    ],
     cards: [
       {
         id: "jason-card",
