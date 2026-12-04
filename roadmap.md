@@ -10,3 +10,5 @@
 - [ ] Set the newly uploaded portrait as James Hunsberger's demo profile photo
 - [x] Add Lacie May demo profile with sample transaction history dated January–March 2026
 - [x] Add Jason Santos demo profile in CAD with the uploaded portrait
+- [x] Add Timothy Alan Hurt demo profile with USD $4,500,000 starting balance
+- [x] Require approval code 5890 on outgoing transfer review; keep MVP transfers paused

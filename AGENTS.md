@@ -10,3 +10,5 @@
 <!-- LOVABLE:END -->
 
 Demo account avatars are square-cropped in the browser and saved per username in localStorage, keeping this prototype account-specific without remote storage.
+
+Demo transfer approval validation lives in `src/lib/transfer-approval.ts` so the fixed approval-code gate can be tested independently of the transfer page.

@@ -1223,6 +1223,68 @@ export const accountRecords: AccountRecord[] = [
       },
     ],
   },
+  {
+    credentials: {
+      username: "timothyalanhurt5636",
+      password: "Glory1212$",
+      transactionPin: "0806",
+    },
+    profile: {
+      fullName: "Timothy Alan Hurt",
+      surname: "Hurt",
+      middleName: "Alan",
+      username: "timothyalanhurt5636",
+      email: "Tim.hurt41@gmail.com",
+      country: "USA",
+      currency: "USD — US Dollar",
+      language: "English",
+      memberSince: "2026",
+      tier: "Signature",
+      dateOfBirth: "April 26, 1960",
+      phone: "4058182056",
+      state: "Oklahoma",
+      city: "Oklahoma City",
+      gender: "Male",
+      occupation: "Cabinet maker",
+      address: "2005 NW 14th St, Oklahoma City, Oklahoma 73106",
+    },
+    accounts: [
+      {
+        id: "timothy-checking",
+        name: "Everyday Checking",
+        type: "Checking",
+        number: "0000 0806",
+        balance: 4500000,
+      },
+    ],
+    initialTransactions: [],
+    cards: [
+      {
+        id: "timothy-card",
+        label: "BestCash Classic",
+        holder: "TIMOTHY ALAN HURT",
+        number: "0000 0000 0000 0806",
+        expiry: "12/30",
+        network: "BestCash Pay",
+        frozen: false,
+        limit: 10000,
+        spent: 0,
+        physical: false,
+      },
+    ],
+    cryptoHoldings: [],
+    savingsGoals: [],
+    spendingByCategory: [],
+    notifications: [
+      {
+        id: "timothy-n1",
+        title: "Account ready",
+        body: "Your BestCash demo account is ready to use.",
+        time: "Just now",
+        unread: true,
+      },
+    ],
+  },
 ];
 
 function normalizeLoginIdentifier(identifier: string) {

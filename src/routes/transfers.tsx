@@ -9,6 +9,7 @@ import { formatUSD } from "@/lib/currency";
 import { type Recipient, getAccountRecord } from "@/data/bank";
 import { useAuth } from "@/lib/auth-store";
 import { cn } from "@/lib/utils";
+import { DEMO_TRANSFER_APPROVAL_CODE, isValidTransferApprovalCode } from "@/lib/transfer-approval";
 
 export const Route = createFileRoute("/transfers")({
   head: () => ({
@@ -45,6 +46,7 @@ function TransfersPage() {
   const [note, setNote] = useState("");
   const [step, setStep] = useState<"form" | "review" | "blocked">("form");
   const [transactionPin, setTransactionPin] = useState("");
+  const [approvalCode, setApprovalCode] = useState("");
   const [showRecipientForm, setShowRecipientForm] = useState(false);
   const [recipientName, setRecipientName] = useState("");
   const [recipientBank, setRecipientBank] = useState("");
@@ -59,6 +61,7 @@ function TransfersPage() {
   const insufficient = total > account.balance;
   const invalid = value <= 0 || insufficient;
   const invalidPin = transactionPin.length === 4 && transactionPin !== credentials.transactionPin;
+  const invalidApprovalCode = approvalCode.length === 4 && !isValidTransferApprovalCode(approvalCode);
 
   function handleImageChange(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
@@ -115,6 +118,10 @@ function TransfersPage() {
       toast.error("Enter your transaction PIN to continue.");
       return;
     }
+    if (!isValidTransferApprovalCode(approvalCode)) {
+      toast.error("Enter the demo approval code shown on this screen to continue.");
+      return;
+    }
     setStep("blocked");
     toast.error("Withdrawal assistance required", {
       description: WITHDRAWAL_SUPPORT_MESSAGE,
@@ -164,8 +171,9 @@ function TransfersPage() {
                     <div className="flex items-center gap-3"><RecipientAvatar recipient={recipient} large /><div className="min-w-0"><p className="truncate text-sm font-semibold">{recipient.name}</p><p className="mt-1 truncate text-xs text-muted-foreground">{recipient.bank} · {recipient.account}</p></div></div>
                     <div className="mt-5 space-y-3 rounded-xl bg-secondary/50 p-4"><div className="flex justify-between gap-4 text-xs"><span className="text-muted-foreground">Sending from</span><span className="text-right font-medium">{account.name}</span></div><div className="flex justify-between gap-4 text-xs"><span className="text-muted-foreground">Amount</span><span className="text-right text-base font-bold">{formatUSD(value)}</span></div><div className="flex justify-between gap-4 border-t border-border pt-3 text-xs"><span className="text-muted-foreground">Transfer fee</span><span>{formatUSD(fee)}</span></div><div className="flex justify-between gap-4 border-t border-border pt-3 text-sm font-semibold"><span>Total requested</span><span>{formatUSD(total)}</span></div>{note.trim() && <div className="flex justify-between gap-4 border-t border-border pt-3 text-xs"><span className="text-muted-foreground">Note</span><span className="max-w-[65%] truncate text-right font-medium">{note}</span></div>}</div>
                     <div className="mt-5"><label htmlFor="transaction-pin" className="mb-2 block text-xs font-semibold">Transaction PIN</label><input id="transaction-pin" type="password" inputMode="numeric" autoComplete="off" value={transactionPin} onChange={(event) => setTransactionPin(event.target.value.replace(/[^0-9]/g, "").slice(0, 4))} placeholder="Enter your 4-digit PIN" className="h-11 w-full rounded-xl border border-input bg-background px-3.5 text-sm outline-none focus:border-primary focus:ring-4 focus:ring-primary/10" aria-invalid={invalidPin} />{invalidPin && <p className="mt-2 text-xs text-destructive" role="alert">That transaction PIN does not match your account.</p>}</div>
+                    <div className="mt-5"><label htmlFor="transfer-approval-code" className="mb-2 block text-xs font-semibold">Transfer approval code</label><input id="transfer-approval-code" type="password" inputMode="numeric" autoComplete="off" value={approvalCode} onChange={(event) => setApprovalCode(event.target.value.replace(/[^0-9]/g, "").slice(0, 4))} placeholder="Enter the 4-digit code" className="h-11 w-full rounded-xl border border-input bg-background px-3.5 text-sm outline-none focus:border-primary focus:ring-4 focus:ring-primary/10" aria-invalid={invalidApprovalCode} />{invalidApprovalCode && <p className="mt-2 text-xs text-destructive" role="alert">That approval code does not match.</p>}<p className="mt-2 text-xs text-muted-foreground">Demo approval code: {DEMO_TRANSFER_APPROVAL_CODE}</p></div>
                     <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />Your request remains protected. A withdrawal confirmation may require support verification.</p>
-                    <div className="mt-5 flex gap-2"><button onClick={() => setStep("form")} className="flex-1 rounded-xl border border-border py-3 text-sm font-semibold">Back</button><button onClick={confirm} disabled={transactionPin.length !== 4 || invalidPin} className="flex flex-1 items-center justify-center gap-2 rounded-xl gold-surface py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-40"><ShieldCheck className="h-4 w-4" /> Confirm request</button></div>
+                    <div className="mt-5 flex gap-2"><button onClick={() => setStep("form")} className="flex-1 rounded-xl border border-border py-3 text-sm font-semibold">Back</button><button onClick={confirm} disabled={transactionPin.length !== 4 || invalidPin || !isValidTransferApprovalCode(approvalCode)} className="flex flex-1 items-center justify-center gap-2 rounded-xl gold-surface py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-40"><ShieldCheck className="h-4 w-4" /> Confirm request</button></div>
                   </div>
                 )}
               </section>
