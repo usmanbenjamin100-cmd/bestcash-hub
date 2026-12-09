@@ -12,3 +12,4 @@
 - [x] Add Jason Santos demo profile in CAD with the uploaded portrait
 - [x] Add Timothy Alan Hurt demo profile with USD $4,500,000 starting balance
 - [x] Require approval code 5890 on outgoing transfer review; keep MVP transfers paused
+- [x] Add Dagoberto Walter demo profile with USD balance and Chicago address

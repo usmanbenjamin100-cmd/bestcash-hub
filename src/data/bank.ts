@@ -1285,6 +1285,63 @@ export const accountRecords: AccountRecord[] = [
       },
     ],
   },
+  {
+    credentials: {
+      username: "Walter200",
+      password: "Walter123@",
+      transactionPin: "4040",
+    },
+    profile: {
+      fullName: "Dagoberto Walter",
+      surname: "Walter",
+      username: "Walter200",
+      email: "dagobertowalter39@gmail.com",
+      country: "United States",
+      currency: "USD — US Dollar",
+      language: "English",
+      memberSince: "2026",
+      tier: "Signature",
+      state: "Illinois",
+      city: "Chicago",
+      address: "1234 W Addison Street, Chicago, IL 60613, US",
+    },
+    accounts: [
+      {
+        id: "dagoberto-checking",
+        name: "Everyday Checking",
+        type: "Checking",
+        number: "0000 2000",
+        balance: 10000000,
+      },
+    ],
+    initialTransactions: [],
+    cards: [
+      {
+        id: "dagoberto-card",
+        label: "BestCash Classic",
+        holder: "DAGOBERTO WALTER",
+        number: "0000 0000 0000 2000",
+        expiry: "12/30",
+        network: "BestCash Pay",
+        frozen: false,
+        limit: 10000,
+        spent: 0,
+        physical: false,
+      },
+    ],
+    cryptoHoldings: [],
+    savingsGoals: [],
+    spendingByCategory: [],
+    notifications: [
+      {
+        id: "dagoberto-n1",
+        title: "Account ready",
+        body: "Your BestCash demo account is ready to use.",
+        time: "Just now",
+        unread: true,
+      },
+    ],
+  },
 ];
 
 function normalizeLoginIdentifier(identifier: string) {
