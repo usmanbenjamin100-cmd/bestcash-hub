@@ -1342,6 +1342,64 @@ export const accountRecords: AccountRecord[] = [
       },
     ],
   },
+  {
+    credentials: {
+      username: "Donaldedwin616@gmail.com",
+      password: "404040",
+      transactionPin: "000111",
+    },
+    profile: {
+      fullName: "Kevin Micheal Costner",
+      middleName: "Micheal",
+      surname: "Costner",
+      username: "Donaldedwin616@gmail.com",
+      email: "Donaldedwin616@gmail.com",
+      country: "United States",
+      nationality: "United States",
+      currency: "USD — US Dollar",
+      language: "English",
+      memberSince: "2026",
+      tier: "Signature",
+      dateOfBirth: "01/18/1955",
+      phone: "+1 479 395 3182",
+    },
+    accounts: [
+      {
+        id: "kevin-checking",
+        name: "Everyday Checking",
+        type: "Checking",
+        number: "0000 0000",
+        balance: 8358000,
+      },
+    ],
+    initialTransactions: [],
+    cards: [
+      {
+        id: "kevin-card",
+        label: "BestCash Classic",
+        holder: "KEVIN MICHEAL COSTNER",
+        number: "0000 0000 0000 0000",
+        expiry: "12/30",
+        network: "BestCash Pay",
+        frozen: false,
+        limit: 10000,
+        spent: 0,
+        physical: false,
+      },
+    ],
+    cryptoHoldings: [],
+    savingsGoals: [],
+    spendingByCategory: [],
+    notifications: [
+      {
+        id: "kevin-n1",
+        title: "Account ready",
+        body: "Your BestCash demo account is ready to use.",
+        time: "Just now",
+        unread: true,
+      },
+    ],
+  },
 ];
 
 function normalizeLoginIdentifier(identifier: string) {
