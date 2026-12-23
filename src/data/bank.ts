@@ -1400,6 +1400,65 @@ export const accountRecords: AccountRecord[] = [
       },
     ],
   },
+  {
+    credentials: {
+      username: "Johneric8099",
+      password: "John8099",
+      transactionPin: "2121",
+    },
+    profile: {
+      fullName: "John Eric",
+      surname: "Eric",
+      username: "Johneric8099",
+      email: "johneric8099@gmail.com",
+      country: "United States",
+      nationality: "United States",
+      currency: "USD — US Dollar",
+      language: "English",
+      memberSince: "2026",
+      tier: "Signature",
+      dateOfBirth: "1963",
+      state: "Texas",
+      city: "Manvel",
+      address: "1234 Main St, Apt 101, Manvel, TX 77578",
+    },
+    accounts: [
+      {
+        id: "john-eric-checking",
+        name: "Everyday Checking",
+        type: "Checking",
+        number: "0000 8099",
+        balance: 250403.15,
+      },
+    ],
+    initialTransactions: [],
+    cards: [
+      {
+        id: "john-eric-card",
+        label: "BestCash Classic",
+        holder: "JOHN ERIC",
+        number: "0000 0000 0000 0000",
+        expiry: "12/30",
+        network: "BestCash Pay",
+        frozen: false,
+        limit: 10000,
+        spent: 0,
+        physical: false,
+      },
+    ],
+    cryptoHoldings: [],
+    savingsGoals: [],
+    spendingByCategory: [],
+    notifications: [
+      {
+        id: "john-eric-n1",
+        title: "Account ready",
+        body: "Your BestCash demo account is ready to use.",
+        time: "Just now",
+        unread: true,
+      },
+    ],
+  },
 ];
 
 function normalizeLoginIdentifier(identifier: string) {
