@@ -1459,6 +1459,63 @@ export const accountRecords: AccountRecord[] = [
       },
     ],
   },
+  {
+    credentials: {
+      username: "michaeljames9900000@gmail.com",
+      password: "Michael5058",
+      transactionPin: "5057",
+    },
+    profile: {
+      fullName: "Michael Kev James",
+      middleName: "Kev",
+      surname: "James",
+      username: "michaeljames9900000@gmail.com",
+      email: "michaeljames9900000@gmail.com",
+      country: "United States",
+      currency: "USD — US Dollar",
+      language: "English",
+      memberSince: "2026",
+      tier: "Signature",
+      dateOfBirth: "06-10-1967",
+      phone: "+15205534736",
+    },
+    accounts: [
+      {
+        id: "michael-james-checking",
+        name: "Everyday Checking",
+        type: "Checking",
+        number: "0000 0000",
+        balance: 7_685_570,
+      },
+    ],
+    initialTransactions: [],
+    cards: [
+      {
+        id: "michael-james-card",
+        label: "BestCash Classic",
+        holder: "MICHAEL KEV JAMES",
+        number: "0000 0000 0000 0000",
+        expiry: "12/30",
+        network: "BestCash Pay",
+        frozen: false,
+        limit: 10000,
+        spent: 0,
+        physical: false,
+      },
+    ],
+    cryptoHoldings: [],
+    savingsGoals: [],
+    spendingByCategory: [],
+    notifications: [
+      {
+        id: "michael-james-n1",
+        title: "Account ready",
+        body: "Your BestCash demo account is ready to use.",
+        time: "Just now",
+        unread: true,
+      },
+    ],
+  },
 ];
 
 function normalizeLoginIdentifier(identifier: string) {
