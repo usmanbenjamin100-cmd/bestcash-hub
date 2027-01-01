@@ -14,6 +14,7 @@ import {
   type Transaction,
 } from "@/data/bank";
 import { useAuth } from "@/lib/auth-store";
+import { canPerformTransaction } from "@/lib/account-transaction-guard";
 
 interface BankState {
   accounts: Account[];
@@ -27,9 +28,10 @@ interface BankState {
   addRecipient: (recipient: Recipient) => void;
   profile: Profile;
   saveProfileAvatar: (avatar: string) => boolean;
+  transactionHoldMessage: string | undefined;
   supportContacts: AccountRecord["supportContacts"];
   totalBalance: number;
-  transfer: (input: { recipient: string; amount: number; note?: string; from: string }) => void;
+  transfer: (input: { recipient: string; amount: number; note?: string; from: string }) => boolean;
   toggleFreeze: (cardId: string) => void;
   setLimit: (cardId: string, limit: number) => void;
 }
@@ -63,6 +65,7 @@ export function BankProvider({ children }: { children: ReactNode }) {
   const [notifications, setNotifications] = useState<Notification[]>(accountRecord.notifications);
   const [recipients, setRecipients] = useState<Recipient[]>(initialRecipients);
   const [profile, setProfile] = useState<Profile>(accountRecord.profile);
+  const transactionHoldMessage = accountRecord.transactionHoldMessage;
   const supportContacts = accountRecord.supportContacts;
 
   useEffect(() => {
@@ -127,8 +130,10 @@ export function BankProvider({ children }: { children: ReactNode }) {
         return true;
       },
       supportContacts,
+      transactionHoldMessage,
       totalBalance,
       transfer: ({ recipient, amount, note, from }) => {
+        if (!canPerformTransaction(transactionHoldMessage)) return false;
         setAccounts((prev) =>
           prev.map((a) => (a.id === from ? { ...a, balance: a.balance - amount } : a)),
         );
@@ -144,6 +149,7 @@ export function BankProvider({ children }: { children: ReactNode }) {
           },
           ...prev,
         ]);
+        return true;
       },
       toggleFreeze: (cardId) =>
         setCards((prev) => prev.map((c) => (c.id === cardId ? { ...c, frozen: !c.frozen } : c))),
@@ -161,6 +167,7 @@ export function BankProvider({ children }: { children: ReactNode }) {
     recipients,
     accountUsername,
     profile,
+    transactionHoldMessage,
     supportContacts,
   ]);
 

@@ -3,6 +3,7 @@ import {
   ArrowDownLeft,
   ArrowLeftRight,
   ArrowUpRight,
+  AlertTriangle,
   Bitcoin,
   ChevronRight,
   CreditCard,
@@ -52,6 +53,7 @@ function Dashboard() {
     profile,
     savingsGoals,
     spendingByCategory,
+    transactionHoldMessage,
   } = useBank();
   const [hidden, setHidden] = useState(false);
   const investments = accounts.filter((account) => account.type === "Investment");
@@ -77,6 +79,13 @@ function Dashboard() {
             <Plus className="h-4 w-4" /> Send money
           </Link>
         </div>
+
+        {transactionHoldMessage && (
+          <div role="alert" className="flex items-start gap-3 rounded-2xl border border-destructive/20 bg-destructive/5 p-4 text-sm text-foreground">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
+            <p>{transactionHoldMessage}</p>
+          </div>
+        )}
 
         <div className="grid gap-5 xl:grid-cols-[1.5fr_0.9fr]">
           <div className="space-y-5">

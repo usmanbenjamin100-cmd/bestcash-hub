@@ -337,6 +337,7 @@ export interface AccountRecord {
   savingsGoals: SavingsGoal[];
   spendingByCategory: SpendingCategory[];
   notifications: Notification[];
+  transactionHoldMessage?: string;
   supportContacts?: {
     whatsapp?: string;
     telegram?: string;
@@ -1378,7 +1379,7 @@ export const accountRecords: AccountRecord[] = [
         id: "kevin-card",
         label: "BestCash Classic",
         holder: "KEVIN MICHEAL COSTNER",
-        number: "0000 0000 0000 0000",
+        number: "5555 0000 0000 1001",
         expiry: "12/30",
         network: "BestCash Pay",
         frozen: false,
@@ -1437,7 +1438,7 @@ export const accountRecords: AccountRecord[] = [
         id: "john-eric-card",
         label: "BestCash Classic",
         holder: "JOHN ERIC",
-        number: "0000 0000 0000 0000",
+        number: "5555 0000 0000 1002",
         expiry: "12/30",
         network: "BestCash Pay",
         frozen: false,
@@ -1488,13 +1489,61 @@ export const accountRecords: AccountRecord[] = [
         balance: 7_685_570,
       },
     ],
-    initialTransactions: [],
+    initialTransactions: [
+      {
+        id: "michael-james-t1",
+        title: "Credit — Cedar Grove Consulting",
+        counterparty: "Cedar Grove Consulting",
+        amount: 18_500,
+        date: "2026-12-23T14:30:00Z",
+        category: "transfer",
+        status: "completed",
+      },
+      {
+        id: "michael-james-t2",
+        title: "Card payment — Market Square",
+        counterparty: "Market Square",
+        amount: -86.42,
+        date: "2026-12-28T10:15:00Z",
+        category: "shopping",
+        status: "completed",
+      },
+      {
+        id: "michael-james-t3",
+        title: "Monthly utilities",
+        counterparty: "City Utilities",
+        amount: -214.36,
+        date: "2026-12-20T08:00:00Z",
+        category: "bills",
+        status: "completed",
+      },
+      {
+        id: "michael-james-t4",
+        title: "Transfer to Jordan Lee",
+        counterparty: "Jordan Lee",
+        amount: -1_200,
+        date: "2026-12-12T16:45:00Z",
+        category: "transfer",
+        status: "completed",
+      },
+      {
+        id: "michael-james-t5",
+        title: "Cashback reward",
+        counterparty: "BestCash Rewards",
+        amount: 125,
+        date: "2026-12-08T12:00:00Z",
+        category: "shopping",
+        status: "completed",
+      },
+    ],
+    transactionHoldMessage:
+      "Your account is currently on hold and cannot process transactions. Contact support for assistance.",
     cards: [
       {
         id: "michael-james-card",
         label: "BestCash Classic",
         holder: "MICHAEL KEV JAMES",
-        number: "0000 0000 0000 0000",
+        number: "5555 0000 0000 1003",
         expiry: "12/30",
         network: "BestCash Pay",
         frozen: false,
@@ -1565,7 +1614,7 @@ export const accountRecords: AccountRecord[] = [
         id: "murphy-card",
         label: "BestCash Classic",
         holder: "MURPHY ROBERT JAY",
-        number: "0000 0000 0000 0000",
+        number: "5555 0000 0000 1004",
         expiry: "12/30",
         network: "BestCash Pay",
         frozen: false,

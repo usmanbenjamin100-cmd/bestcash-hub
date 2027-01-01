@@ -11,6 +11,7 @@ import { useAuth } from "@/lib/auth-store";
 import { cn } from "@/lib/utils";
 import { isValidTransferApprovalCode } from "@/lib/transfer-approval";
 import { isValidTransactionPin } from "@/lib/transaction-pin";
+import { canPerformTransaction } from "@/lib/account-transaction-guard";
 
 export const Route = createFileRoute("/transfers")({
   head: () => ({
@@ -38,9 +39,10 @@ function RecipientAvatar({ recipient, large = false }: { recipient: Recipient; l
 }
 
 function TransfersPage() {
-  const { accounts, recipients, addRecipient } = useBank();
+  const { accounts, recipients, addRecipient, transactionHoldMessage } = useBank();
   const { accountUsername } = useAuth();
   const credentials = getAccountRecord(accountUsername).credentials;
+  const transactionAllowed = canPerformTransaction(transactionHoldMessage);
   const [from, setFrom] = useState(accounts[0]!.id);
   const [recipientId, setRecipientId] = useState(recipients[0]!.id);
   const [amount, setAmount] = useState("250");
@@ -117,6 +119,7 @@ function TransfersPage() {
   }
 
   function confirm() {
+    if (!transactionAllowed) return;
     if (!isValidTransactionPin(transactionPin, credentials.transactionPin)) {
       toast.error("Enter your transaction PIN to continue.");
       return;
@@ -154,7 +157,12 @@ function TransfersPage() {
           <div className="grid gap-5 xl:grid-cols-[1.1fr_0.9fr]">
             <div className="space-y-5">
               <section className="rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-card)] sm:p-6">
-                {step === "review" ? (
+                {!transactionAllowed ? (
+                  <div role="alert" className="mt-5 flex items-start gap-3 rounded-xl border border-destructive/20 bg-destructive/5 p-4 text-sm text-foreground">
+                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
+                    <p>{transactionHoldMessage}</p>
+                  </div>
+                ) : step === "review" ? (
                   <div className="flex items-center gap-3 border-b border-border pb-5"><button onClick={() => setStep("form")} className="rounded-lg border border-border p-2 text-muted-foreground hover:text-foreground" aria-label="Back to transfer details"><ChevronRight className="h-4 w-4 rotate-180" /></button><div><h3 className="text-sm font-semibold">Review transfer</h3><p className="mt-1 text-xs text-muted-foreground">No request continues until you confirm.</p></div><span className="ml-auto rounded-full bg-secondary px-2.5 py-1 text-[10px] font-bold text-primary">Step 2 of 2</span></div>
                 ) : (
                   <div className="flex items-center justify-between gap-3 border-b border-border pb-5"><div><h3 className="text-sm font-semibold">New transfer</h3><p className="mt-1 text-xs text-muted-foreground">Review the details before submission.</p></div><span className="rounded-full bg-secondary px-2.5 py-1 text-[10px] font-bold text-primary">Fee {formatUSD(fee)}</span></div>
@@ -167,7 +175,7 @@ function TransfersPage() {
                     <div className="grid gap-4 sm:grid-cols-2"><div><label htmlFor="transfer-amount" className="mb-2 block text-xs font-semibold">Amount ({profileCurrencyLabel()})</label><div className="relative"><span className="absolute left-3.5 top-3 text-sm text-muted-foreground">$</span><input id="transfer-amount" inputMode="decimal" value={amount} onChange={(event) => setAmount(event.target.value.replace(/[^0-9.]/g, ""))} className="h-11 w-full rounded-xl border border-input bg-background pl-8 pr-3.5 text-sm outline-none focus:border-primary focus:ring-4 focus:ring-primary/10" aria-invalid={invalid} /></div><div className="mt-2 flex flex-wrap gap-2">{[100, 250, 500, 1000].map((quickAmount) => <button key={quickAmount} type="button" onClick={() => setAmount(String(quickAmount))} className="rounded-lg border border-border px-2.5 py-1 text-[11px] text-muted-foreground hover:border-primary hover:text-foreground">+{formatUSD(quickAmount)}</button>)}</div></div><div><label htmlFor="transfer-note" className="mb-2 block text-xs font-semibold">Note (optional)</label><input id="transfer-note" value={note} onChange={(event) => setNote(event.target.value.slice(0, 60))} placeholder="What’s this for?" className="h-11 w-full rounded-xl border border-input bg-background px-3.5 text-sm outline-none focus:border-primary focus:ring-4 focus:ring-primary/10" /></div></div>
                     <div className="rounded-xl bg-secondary/50 p-4"><div className="flex justify-between gap-3 text-xs"><span className="text-muted-foreground">Transfer fee (0.5%)</span><span>{formatUSD(fee)}</span></div><div className="mt-2 flex justify-between gap-3 text-sm font-semibold"><span>Total requested</span><span>{formatUSD(total)}</span></div></div>
                     {insufficient && <p className="text-xs font-medium text-destructive" role="alert">This amount is more than the available balance in {account.name}.</p>}
-                    <button disabled={invalid} onClick={() => setStep("review")} className="flex h-12 w-full items-center justify-center gap-2 rounded-xl gold-surface text-sm font-semibold transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-40">Review transfer <ChevronRight className="h-4 w-4" /></button>
+                    <button disabled={invalid || !transactionAllowed} onClick={() => setStep("review")} className="flex h-12 w-full items-center justify-center gap-2 rounded-xl gold-surface text-sm font-semibold transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-40">Review transfer <ChevronRight className="h-4 w-4" /></button>
                   </div>
                 ) : (
                   <div className="mt-5">
