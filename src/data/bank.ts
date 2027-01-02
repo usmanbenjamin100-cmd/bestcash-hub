@@ -1492,20 +1492,20 @@ export const accountRecords: AccountRecord[] = [
     initialTransactions: [
       {
         id: "michael-james-t1",
-        title: "Credit — Cedar Grove Consulting",
-        counterparty: "Cedar Grove Consulting",
-        amount: 18_500,
-        date: "2026-12-23T14:30:00Z",
-        category: "transfer",
-        status: "completed",
-      },
-      {
-        id: "michael-james-t2",
         title: "Card payment — Market Square",
         counterparty: "Market Square",
         amount: -86.42,
         date: "2026-12-28T10:15:00Z",
         category: "shopping",
+        status: "completed",
+      },
+      {
+        id: "michael-james-t2",
+        title: "Credit — Cedar Grove Consulting",
+        counterparty: "Cedar Grove Consulting",
+        amount: 18_500,
+        date: "2026-12-23T14:30:00Z",
+        category: "transfer",
         status: "completed",
       },
       {

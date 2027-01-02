@@ -157,18 +157,18 @@ function TransfersPage() {
           <div className="grid gap-5 xl:grid-cols-[1.1fr_0.9fr]">
             <div className="space-y-5">
               <section className="rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-card)] sm:p-6">
-                {!transactionAllowed ? (
-                  <div role="alert" className="mt-5 flex items-start gap-3 rounded-xl border border-destructive/20 bg-destructive/5 p-4 text-sm text-foreground">
-                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
-                    <p>{transactionHoldMessage}</p>
-                  </div>
-                ) : step === "review" ? (
+                {step === "review" ? (
                   <div className="flex items-center gap-3 border-b border-border pb-5"><button onClick={() => setStep("form")} className="rounded-lg border border-border p-2 text-muted-foreground hover:text-foreground" aria-label="Back to transfer details"><ChevronRight className="h-4 w-4 rotate-180" /></button><div><h3 className="text-sm font-semibold">Review transfer</h3><p className="mt-1 text-xs text-muted-foreground">No request continues until you confirm.</p></div><span className="ml-auto rounded-full bg-secondary px-2.5 py-1 text-[10px] font-bold text-primary">Step 2 of 2</span></div>
                 ) : (
                   <div className="flex items-center justify-between gap-3 border-b border-border pb-5"><div><h3 className="text-sm font-semibold">New transfer</h3><p className="mt-1 text-xs text-muted-foreground">Review the details before submission.</p></div><span className="rounded-full bg-secondary px-2.5 py-1 text-[10px] font-bold text-primary">Fee {formatUSD(fee)}</span></div>
                 )}
 
-                {step === "form" ? (
+                {!transactionAllowed ? (
+                  <div role="alert" className="mt-5 flex items-start gap-3 rounded-xl border border-destructive/20 bg-destructive/5 p-4 text-sm text-foreground">
+                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
+                    <p>{transactionHoldMessage}</p>
+                  </div>
+                ) : step === "form" ? (
                   <div className="mt-5 space-y-5">
                     <div><label htmlFor="source-account" className="mb-2 block text-xs font-semibold">From account</label><select id="source-account" value={from} onChange={(event) => setFrom(event.target.value)} className="h-11 w-full rounded-xl border border-input bg-background px-3.5 text-sm outline-none focus:border-primary focus:ring-4 focus:ring-primary/10">{accounts.map((item) => <option key={item.id} value={item.id}>{item.name} · {formatUSD(item.balance)}</option>)}</select></div>
                     <div><div className="mb-2 flex items-center justify-between gap-3"><span className="text-xs font-semibold">To recipient</span><button type="button" onClick={() => setShowRecipientForm(true)} className="inline-flex items-center gap-1 text-xs font-semibold text-primary"><Plus className="h-3.5 w-3.5" /> Add recipient</button></div><div className="grid gap-2 sm:grid-cols-2">{recipients.map((item) => <button key={item.id} type="button" onClick={() => setRecipientId(item.id)} className={cn("flex min-w-0 items-center gap-3 rounded-xl border p-3 text-left transition-colors", item.id === recipient.id ? "border-primary bg-secondary/60 ring-2 ring-primary/10" : "border-border hover:border-primary/50")}><RecipientAvatar recipient={item} /><span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold">{item.name}</span><span className="mt-0.5 block truncate text-[11px] text-muted-foreground">{item.bank} · {item.account}</span></span>{item.id === recipient.id && <CheckCircle2 className="h-4 w-4 shrink-0 text-primary" />}</button>)}</div></div>
